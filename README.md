@@ -4,9 +4,9 @@ A PySpark pipeline on Databricks that generates synthetic bank transactions and 
 
 ## Architecture
 
-- **Bronze:** raw data as loaded
-- **Silver:** cleaned, typed, deduplicated data, plus a rejected records table
-- **Gold:** alerts and risk scores
+- **Bronze:** raw tables exactly as loaded, plus ingestion_timestamp and source_file.
+- **Silver:** cleaned and typed tables, duplicates removed, null handling applied, and a rejected_records table for rows that fail validation.
+- **Gold:** customer_daily_summary, structuring_alerts, rapid_movement_alerts, high_risk_country_alerts, and account_risk_scores.
 
 ## Data model
 
