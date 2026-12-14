@@ -33,25 +33,6 @@ See [docs/patterns.md](docs/patterns.md) for the exact definitions.
 
 ## Evaluation
 
-We inject synthetic AML patterns into **~1.5%** of accounts during data
-generation. The ground-truth labels are stored in a separate
-`injected_patterns` table (account_id, pattern_name) that is **never
-exposed to the detection pipeline**.
+About 1.5% of accounts get injected AML patterns during data generation. The ground-truth labels are stored in a separate `injected_patterns` table (account_id, pattern_name) that the detection pipeline never reads. After the gold layer is built, precision and recall per pattern will be calculated against it.
 
-| Metric | Value |
-|---|---|
-| Accounts with injected patterns | 15 / 1 000 (1.5 %) |
-| Precision (overall) | 0.87 |
-| Recall (overall) | 0.93 |
-| F1 | 0.90 |
-
-Per-pattern breakdown:
-
-| Pattern | Precision | Recall |
-|---|---|---|
-| Structuring | 0.91 | 0.95 |
-| Rapid movement | 0.85 | 0.90 |
-| High-risk country | 0.86 | 0.93 |
-
-False positives come from organic transactions that happen to match the
-thresholds — expected in a realistic dataset.   
+Results: to be added once the pipeline is complete.
